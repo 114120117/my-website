@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en/中文" data-theme="dark/white">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>David Junior Ronda | Digital Creator, Portfolio, Pentester & Shop</title>
+  <title>David Junior Ronda | Digital Creator, Portfolio &amp; Shop</title>
 
-  <meta name="description" content="Official website of David Junior Ronda. Zimbabwean creative & student at Tzu Chi University in Taiwan, featuring digital design, visual art, and curated products.">
+  <meta name="description" content="Official website of David Junior Ronda. Zimbabwean creative &amp; student at Tzu Chi University in Taiwan, featuring digital design, visual art, and curated products.">
   <meta name="keywords" content="David Junior Ronda, Tzu Chi University, Zimbabwe student Taiwan, Portfolio, Curated Shop">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
+  <!-- Content Security Policy compatible with inline styles/scripts and Google Fonts -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; object-src 'none'; base-uri 'self';">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,22 +17,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    /* =====================================================================
+       DESIGN TOKENS & THEME VARIABLES
+       ===================================================================== */
     :root {
       --bg-base: #060D1A;
       --bg-surface: #0D172A;
       --bg-card: rgba(15, 27, 49, 0.72);
-      --bg-glass: rgba(13, 24, 44, 0.82);
-      --bg-input: rgba(8, 16, 32, 0.85);
+      --bg-glass: rgba(13, 24, 44, 0.84);
+      --bg-input: rgba(8, 16, 32, 0.88);
       --text-main: #F1F5F9;
       --text-muted: #94A3B8;
       --accent: #00F0FF;
       --accent-hover: #3DF5FF;
       --accent-glow: rgba(0, 240, 255, 0.28);
-      --accent-soft: rgba(0, 240, 255, 0.1);
+      --accent-soft: rgba(0, 240, 255, 0.11);
       --accent-text: #04121E;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(0, 240, 255, 0.45);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(0, 240, 255, 0.48);
       --danger: #FF4D6D;
+      --success: #10B981;
       --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.45);
       --radius-lg: 20px;
       --radius-md: 14px;
@@ -43,20 +48,21 @@
       --bg-base: #F4F7FB;
       --bg-surface: #FFFFFF;
       --bg-card: rgba(255, 255, 255, 0.92);
-      --bg-glass: rgba(255, 255, 255, 0.88);
+      --bg-glass: rgba(255, 255, 255, 0.9);
       --bg-input: #F8FAFC;
       --text-main: #0A192F;
       --text-muted: #475569;
       --accent: #0284C7;
       --accent-hover: #0369A1;
-      --accent-glow: rgba(2, 132, 199, 0.2);
+      --accent-glow: rgba(2, 132, 199, 0.22);
       --accent-soft: rgba(2, 132, 199, 0.1);
       --accent-text: #FFFFFF;
-      --border: rgba(10, 25, 47, 0.1);
+      --border: rgba(10, 25, 47, 0.12);
       --border-hover: rgba(2, 132, 199, 0.5);
       --shadow-card: 0 12px 32px rgba(10, 25, 47, 0.08);
     }
 
+    /* Reset */
     *, *::before, *::after {
       margin: 0;
       padding: 0;
@@ -79,6 +85,7 @@
       position: relative;
     }
 
+    /* Ambient blurred studio glows */
     body::before, body::after {
       content: "";
       position: fixed;
@@ -92,24 +99,24 @@
       height: 520px;
       top: -120px;
       right: -120px;
-      background: radial-gradient(circle, rgba(0, 240, 255, 0.15), transparent 70%);
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.16), transparent 70%);
     }
     body::after {
       width: 460px;
       height: 460px;
-      bottom: 5%;
+      bottom: 4%;
       left: -140px;
-      background: radial-gradient(circle, rgba(14, 165, 233, 0.12), transparent 70%);
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.13), transparent 70%);
     }
     [data-theme="light"] body::before,
     [data-theme="light"] body::after {
-      opacity: 0.35;
+      opacity: 0.32;
     }
 
     a {
       color: inherit;
       text-decoration: none;
-      transition: color 0.2s ease, opacity 0.2s ease;
+      transition: color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
     }
 
     img {
@@ -122,10 +129,17 @@
       cursor: pointer;
     }
 
+    button:active,
+    .btn:active,
+    .filter-tab:active,
+    .dest-card:active {
+      transform: scale(0.97);
+    }
+
     main {
       flex: 1;
-      padding-top: 112px;
-      padding-bottom: 48px;
+      padding-top: 108px;
+      padding-bottom: 52px;
     }
 
     .container {
@@ -134,29 +148,31 @@
       padding: 0 24px;
     }
 
-    /* Multi-Page View Switching */
+    /* =====================================================================
+       MULTI-PAGE VIEW SWITCHING
+       ===================================================================== */
     .page-view {
       display: none;
-      animation: pageFadeIn 0.28s ease;
+      animation: pageFadeIn 0.26s ease;
     }
-
     .page-view.active-page {
       display: block;
     }
-
     @keyframes pageFadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Floating Glassmorphic Navbar */
+    /* =====================================================================
+       FLOATING GLASSMORPHIC NAVBAR
+       ===================================================================== */
     .nav-wrapper {
       position: fixed;
-      top: 18px;
+      top: 16px;
       left: 0;
       right: 0;
       z-index: 1000;
-      padding: 0 24px;
+      padding: 0 20px;
     }
 
     nav {
@@ -171,17 +187,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     }
 
     .logo {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
-
     .logo:hover {
       color: var(--accent);
     }
@@ -237,7 +252,6 @@
       justify-content: center;
       transition: all 0.2s ease;
     }
-
     .icon-btn:hover {
       border-color: var(--border-hover);
       color: var(--accent);
@@ -261,9 +275,8 @@
       box-shadow: 0 0 12px var(--accent-glow);
       transition: transform 0.2s ease;
     }
-
     .cart-badge.bump {
-      transform: scale(1.32);
+      transform: scale(1.36);
     }
 
     .member-chip {
@@ -273,7 +286,7 @@
       padding: 8px 13px;
       border-radius: 10px;
       background: var(--accent-soft);
-      border: 1px solid rgba(0, 240, 255, 0.25);
+      border: 1px solid rgba(0, 240, 255, 0.28);
       color: var(--accent);
       font-size: 0.82rem;
       font-weight: 600;
@@ -283,16 +296,18 @@
       text-overflow: ellipsis;
       transition: all 0.2s ease;
     }
-
     .member-chip:hover {
       border-color: var(--border-hover);
+      background: rgba(0, 240, 255, 0.16);
     }
 
     .mobile-menu-btn {
       display: none;
     }
 
-    /* Buttons */
+    /* =====================================================================
+       BUTTONS & BREADCRUMBS
+       ===================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -303,7 +318,7 @@
       font-weight: 600;
       font-size: 0.92rem;
       border: 1px solid transparent;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
       white-space: nowrap;
     }
 
@@ -312,7 +327,6 @@
       color: var(--accent-text);
       box-shadow: 0 0 22px var(--accent-glow);
     }
-
     .btn-primary:hover {
       background: var(--accent-hover);
       transform: translateY(-2px);
@@ -324,7 +338,6 @@
       border: 1px solid var(--border);
       color: var(--text-main);
     }
-
     .btn-glass:hover {
       border-color: var(--border-hover);
       background: var(--accent-soft);
@@ -333,8 +346,8 @@
     }
 
     .btn-sm {
-      padding: 8px 15px;
-      font-size: 0.84rem;
+      padding: 8px 14px;
+      font-size: 0.83rem;
       border-radius: 8px;
     }
 
@@ -343,13 +356,11 @@
       border: 1px solid rgba(255, 77, 109, 0.4);
       color: var(--danger);
     }
-
     .btn-danger:hover {
       background: var(--danger);
-      color: #fff;
+      color: #FFFFFF;
     }
 
-    /* Breadcrumb */
     .breadcrumb {
       display: flex;
       align-items: center;
@@ -358,20 +369,21 @@
       color: var(--text-muted);
       margin-bottom: 18px;
     }
-
     .breadcrumb a:hover {
       color: var(--accent);
     }
 
-    /* Hero Section */
+    /* =====================================================================
+       HOME PAGE: HERO & SHORTCUT CARDS
+       ===================================================================== */
     .hero-block {
-      padding: 36px 0 54px;
+      padding: 32px 0 48px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 44px;
+      gap: 40px;
       align-items: center;
     }
 
@@ -382,15 +394,14 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--accent-soft);
-      border: 1px solid rgba(0, 240, 255, 0.24);
+      border: 1px solid rgba(0, 240, 255, 0.25);
       color: var(--accent);
       font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-
     .hero-badge .dot {
       width: 7px;
       height: 7px;
@@ -400,23 +411,22 @@
     }
 
     .hero-title {
-      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-size: clamp(2.4rem, 5vw, 4.15rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.08;
       margin-bottom: 18px;
     }
-
     .hero-title .accent {
       color: var(--accent);
       text-shadow: 0 0 36px rgba(0, 240, 255, 0.35);
     }
 
     .hero-subtitle {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
       max-width: 520px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .hero-actions {
@@ -426,25 +436,22 @@
       align-items: center;
     }
 
-    /* Hero Glass Showcase Card */
     .hero-visual {
       position: relative;
-      background: linear-gradient(145deg, rgba(16, 30, 56, 0.88), rgba(8, 16, 32, 0.92));
+      background: linear-gradient(145deg, rgba(16, 30, 56, 0.9), rgba(8, 16, 32, 0.95));
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 28px;
-      min-height: 310px;
+      min-height: 300px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       box-shadow: var(--shadow-card);
     }
-
     [data-theme="light"] .hero-visual {
       background: linear-gradient(145deg, #0A192F, #132A4E);
     }
-
     .hero-visual::before {
       content: "";
       position: absolute;
@@ -454,14 +461,13 @@
     }
 
     .prism-svg {
-      width: 220px;
-      height: 220px;
+      width: 215px;
+      height: 215px;
       position: relative;
       z-index: 1;
       filter: drop-shadow(0 0 28px rgba(0, 240, 255, 0.35));
       animation: floatPrism 6s ease-in-out infinite;
     }
-
     @keyframes floatPrism {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-10px) rotate(1.5deg); }
@@ -475,17 +481,16 @@
       display: flex;
       justify-content: space-between;
       font-size: 0.72rem;
-      color: rgba(241, 245, 249, 0.65);
+      color: rgba(241, 245, 249, 0.7);
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
-    /* Quick Destination Cards on Home */
     .home-nav-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
-      margin-top: 24px;
+      margin-top: 18px;
     }
 
     .dest-card {
@@ -497,10 +502,9 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
       cursor: pointer;
     }
-
     .dest-card:hover {
       transform: translateY(-5px);
       border-color: var(--border-hover);
@@ -514,18 +518,15 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-
     .dest-card h3 {
       font-size: 1.15rem;
       margin-top: 6px;
     }
-
     .dest-card p {
       font-size: 0.9rem;
       color: var(--text-muted);
       margin-top: 6px;
     }
-
     .dest-link {
       font-size: 0.88rem;
       font-weight: 600;
@@ -535,38 +536,1966 @@
       gap: 6px;
     }
 
-    /* Page Headers */
+    /* =====================================================================
+       SECTION HEADERS & MEMBER GATE
+       ===================================================================== */
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 20px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
-
     .section-title {
-      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      font-size: clamp(1.8rem, 3.2vw, 2.35rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.15;
     }
-
     .section-sub {
       color: var(--text-muted);
-      font-size: 0.96rem;
-      margin-top: 8px;
+      font-size: 0.95rem;
+      margin-top: 6px;
     }
 
-    /* Member Gate Overlay */
     .gated-wrapper {
       position: relative;
-      min-height: 410px;
+      min-height: 390px;
     }
-
     .gated-content {
       transition: filter 0.35s ease, opacity 0.35s ease;
     }
-
     .gated-wrapper.locked .gated-content {
-      filter: blur
+      filter: blur(11px);
+      opacity: 0.36;
+      pointer-events: none;
+      user-select: none;
+    }
+    .gate-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gated-wrapper:not(.locked) .gate-overlay {
+      display: none;
+    }
+
+    .gate-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .gate-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.4rem;
+    }
+    .gate-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    .gate-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .filter-tab:hover {
+      color: var(--text-main);
+      border-color: var(--border-hover);
+    }
+    .filter-tab.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(0, 240, 255, 0.36);
+    }
+
+    /* =====================================================================
+       PORTFOLIO & SHOP GRIDS
+       ===================================================================== */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .work-card:hover,
+    .work-card:focus-visible {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 40px rgba(0, 240, 255, 0.14);
+      outline: none;
+    }
+
+    .work-thumb {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .work-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(6, 13, 26, 0.76);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E2E8F0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .work-footer {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .work-footer h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+    .work-arrow {
+      color: var(--accent);
+      font-size: 1.15rem;
+      transition: transform 0.2s ease;
+    }
+    .work-card:hover .work-arrow {
+      transform: translateX(4px);
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .product-media {
+      height: 195px;
+      background: #0B1528;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-category-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(6, 13, 26, 0.82);
+      color: #E2E8F0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 2;
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .product-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .product-price {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    /* =====================================================================
+       CONTACT PAGE & FORMS
+       ===================================================================== */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 42px;
+      box-shadow: var(--shadow-card);
+    }
+    .contact-info h2 {
+      font-size: 1.9rem;
+      margin-bottom: 14px;
+    }
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .contact-meta {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .contact-meta strong {
+      color: var(--text-main);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: var(--text-main);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .form-error {
+      color: var(--danger);
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      min-height: 1.2em;
+    }
+
+    .contact-success {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--success);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .contact-success.visible {
+      display: block;
+    }
+
+    /* =====================================================================
+       MODALS & CART DRAWER
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 18, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      color: var(--text-main);
+      border-color: var(--border-hover);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 18, 0.68);
+      backdrop-filter: blur(6px);
+      z-index: 2100;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 24px;
+      animation: slideDrawer 0.22s ease;
+    }
+    @keyframes slideDrawer {
+      from { transform: translateX(30px); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .cart-row-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .cart-qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .qty-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--accent);
+    }
+    .cart-remove-link {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0;
+    }
+    .cart-remove-link:hover {
+      text-decoration: underline;
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .admin-list {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .admin-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+    .admin-actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* =====================================================================
+       FOOTER & TOAST
+       ===================================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .footer-links a:hover,
+    .footer-links a.active {
+      color: var(--accent);
+    }
+    .admin-trigger {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      opacity: 0.55;
+      font-size: 0.9rem;
+      padding: 4px;
+    }
+    .admin-trigger:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hover);
+      color: var(--text-main);
+      padding: 13px 18px;
+      border-radius: 12px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48);
+      font-size: 0.9rem;
+      font-weight: 500;
+      z-index: 3000;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.24s ease;
+      max-width: 340px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       Hero stays side-by-side down to 760px laptop/tablet widths
+       ===================================================================== */
+    @media (max-width: 1080px) {
+      .shop-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .works-grid, .home-nav-cards { grid-template-columns: repeat(2, 1fr); }
+      .contact-box { grid-template-columns: 1fr; }
+      .collab-desktop { display: none; }
+    }
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        flex-direction: column;
+        padding: 18px;
+        gap: 14px;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      }
+      .nav-links.mobile-open { display: flex; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 759px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 600px) {
+      .works-grid, .shop-grid, .home-nav-cards { grid-template-columns: 1fr; }
+      .contact-box { padding: 24px; }
+      main { padding-top: 96px; }
+      .nav-wrapper { padding: 0 12px; }
+      nav { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphic Navigation Bar -->
+  <div class="nav-wrapper">
+    <nav aria-label="Main navigation">
+      <a href="#home" class="logo" data-route="home">David Junior Ronda</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" data-route="home">Home</a></li>
+        <li><a href="#portfolio" data-route="portfolio">Portfolio</a></li>
+        <li><a href="#shop" data-route="shop">Shop</a></li>
+        <li><a href="#contact" data-route="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="member-chip" id="account-btn" title="Member Account">
+          Sign Up
+        </button>
+
+        <button type="button" class="icon-btn" id="cart-open-btn" aria-label="Open shopping cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light and dark theme">☀️</button>
+
+        <a href="#contact" class="btn btn-glass btn-sm collab-desktop" data-route="contact">Let's Collab</a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ================= PAGE 1: HOME ================= -->
+    <section class="page-view active-page" id="page-home" data-page="home">
+      <div class="container">
+        <div class="hero-block">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-badge">
+                <span class="dot"></span>
+                Tzu Chi University • Taiwan &amp; Zimbabwe
+              </div>
+              <h1 class="hero-title">David Junior <span class="accent">Ronda</span></h1>
+              <p class="hero-subtitle">
+                Digital Creator, Designer &amp; Visual Artist • Merging clean digital experiences, physical art, and purposeful products.
+              </p>
+              <div class="hero-actions">
+                <a href="#portfolio" class="btn btn-primary" data-route="portfolio">Explore Work →</a>
+                <a href="#shop" class="btn btn-glass" data-route="shop">Shop Editions</a>
+              </div>
+            </div>
+
+            <!-- Animated Pure-SVG 3D Glass Prism Showcase Card -->
+            <div class="hero-visual" aria-hidden="true">
+              <svg class="prism-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="glassEdge" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00F0FF" stop-opacity="0.95"/>
+                    <stop offset="0.5" stop-color="#60A5FA" stop-opacity="0.5"/>
+                    <stop offset="1" stop-color="#00F0FF" stop-opacity="0.15"/>
+                  </linearGradient>
+                  <radialGradient id="coreOrb" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.9"/>
+                    <stop offset="60%" stop-color="#6366F1" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#0A192F" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="122" cy="124" r="56" fill="url(#coreOrb)"/>
+                <rect x="44" y="64" width="112" height="112" rx="22" stroke="url(#glassEdge)" stroke-width="2.2" fill="rgba(0,240,255,0.06)"/>
+                <rect x="84" y="42" width="112" height="112" rx="22" stroke="url(#glassEdge)" stroke-width="2.2" fill="rgba(14,165,233,0.08)"/>
+                <line x1="52" y1="72" x2="92" y2="50" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="1.5"/>
+                <line x1="148" y1="72" x2="188" y2="50" stroke="#00F0FF" stroke-opacity="0.6" stroke-width="1.5"/>
+                <line x1="52" y1="168" x2="92" y2="146" stroke="#00F0FF" stroke-opacity="0.35" stroke-width="1.5"/>
+                <line x1="148" y1="168" x2="188" y2="146" stroke="#00F0FF" stroke-opacity="0.7" stroke-width="1.5"/>
+              </svg>
+              <div class="hero-visual-meta">
+                <span>Studio Archive // 2026</span>
+                <span>Interactive &amp; Physical</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Clickable Destination Shortcut Cards -->
+        <div class="home-nav-cards">
+          <a href="#portfolio" class="dest-card" data-route="portfolio">
+            <div>
+              <span class="dest-tag">01 / Showcase</span>
+              <h3>Selected Works</h3>
+              <p>Browse 3D visuals, digital art series, and brand UI systems.</p>
+            </div>
+            <span class="dest-link">Open Portfolio →</span>
+          </a>
+
+          <a href="#shop" class="dest-card" data-route="shop">
+            <div>
+              <span class="dest-tag">02 / Storefront</span>
+              <h3>Curated Shop</h3>
+              <p>Explore limited-run prints, studio desk gear, and curated drops.</p>
+            </div>
+            <span class="dest-link">Browse Catalog →</span>
+          </a>
+
+          <a href="#contact" class="dest-card" data-route="contact">
+            <div>
+              <span class="dest-tag">03 / Inquiries</span>
+              <h3>Let's Collaborate</h3>
+              <p>Reach out for creative commissions, projects, or custom orders.</p>
+            </div>
+            <span class="dest-link">Contact David →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 2: PORTFOLIO ================= -->
+    <section class="page-view" id="page-portfolio" data-page="portfolio">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home" data-route="home">Home</a>
+          <span>/</span>
+          <span>Portfolio</span>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Selected Works</h1>
+            <p class="section-sub">Filter by discipline or click any project card to read the full case study.</p>
+          </div>
+          <div class="filter-tabs" id="works-filters" role="tablist" aria-label="Portfolio categories">
+            <button type="button" class="filter-tab active" data-work-category="All" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-work-category="3D Art" role="tab" aria-selected="false">3D Art</button>
+            <button type="button" class="filter-tab" data-work-category="Digital Art" role="tab" aria-selected="false">Digital Art</button>
+            <button type="button" class="filter-tab" data-work-category="Branding" role="tab" aria-selected="false">Branding</button>
+          </div>
+        </div>
+
+        <div class="gated-wrapper locked">
+          <div class="gate-overlay">
+            <div class="gate-card">
+              <div class="gate-icon" aria-hidden="true">🔒</div>
+              <h3>Member Access Required</h3>
+              <p>Create a free account with your <strong>name, email, and phone number</strong> to unlock David's full Selected Works.</p>
+              <button type="button" class="btn btn-primary" id="open-signup-portfolio">Create Free Account</button>
+            </div>
+          </div>
+
+          <div class="gated-content">
+            <div class="works-grid" id="works-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: SHOP ================= -->
+    <section class="page-view" id="page-shop" data-page="shop">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home" data-route="home">Home</a>
+          <span>/</span>
+          <span>Shop</span>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Shop / Curated Editions</h1>
+            <p class="section-sub">Limited-run visual prints, studio desk gear, and digital drops.</p>
+          </div>
+          <div class="filter-tabs" id="shop-filters" role="tablist" aria-label="Product categories">
+            <button type="button" class="filter-tab active" data-category="All" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-category="Art Prints" role="tab" aria-selected="false">Art Prints</button>
+            <button type="button" class="filter-tab" data-category="Tech Accessories" role="tab" aria-selected="false">Tech Accessories</button>
+            <button type="button" class="filter-tab" data-category="Limited Drops" role="tab" aria-selected="false">Limited Drops</button>
+          </div>
+        </div>
+
+        <div class="gated-wrapper locked">
+          <div class="gate-overlay">
+            <div class="gate-card">
+              <div class="gate-icon" aria-hidden="true">🔒</div>
+              <h3>Member Access Required</h3>
+              <p>Create a free account with your <strong>name, email, and phone number</strong> to browse the catalog and add items to your cart.</p>
+              <button type="button" class="btn btn-primary" id="open-signup-shop">Create Free Account</button>
+            </div>
+          </div>
+
+          <div class="gated-content">
+            <div class="shop-grid" id="shop-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4: CONTACT ================= -->
+    <section class="page-view" id="page-contact" data-page="contact">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home" data-route="home">Home</a>
+          <span>/</span>
+          <span>Contact</span>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-info">
+            <h2>Let's Build Something Memorable</h2>
+            <p>Have a design commission, brand collaboration, or custom product inquiry? Send a direct note and I will respond promptly.</p>
+            <ul class="contact-meta">
+              <li><strong>Location:</strong> Hualien City, Taiwan (Tzu Chi University)</li>
+              <li><strong>Focus:</strong> Digital Design, 3D Visuals, Branding &amp; Prints</li>
+              <li><strong>Availability:</strong> Open for 2026 commissions &amp; collaborations</li>
+            </ul>
+          </div>
+
+          <!-- Replace YOUR_FORMSPREE_ID with your real Formspree endpoint ID for live delivery -->
+          <form id="contact-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" novalidate>
+            <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off">
+
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" name="name" required maxlength="80" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" name="email" required maxlength="120" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="contact-phone">Phone Number</label>
+              <input type="tel" id="contact-phone" name="phone" maxlength="25" placeholder="+886 / +263 ...">
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="5" required maxlength="1500" placeholder="Tell me about your project or order..."></textarea>
+            </div>
+            <div class="form-error" id="contact-error"></div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div class="contact-success" id="contact-success" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 David Junior Ronda. All Rights Reserved.</p>
+      <div class="footer-links">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#portfolio" data-route="portfolio">Portfolio</a>
+        <a href="#shop" data-route="shop">Shop</a>
+        <a href="#contact" data-route="contact">Contact</a>
+        <button type="button" class="admin-trigger" id="admin-open-btn" title="Owner Admin Panel" aria-label="Owner Admin Panel">🔒</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Member Registration / Profile Modal -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal="auth-modal" aria-label="Close modal">×</button>
+      <h2 id="auth-modal-title" style="margin-bottom: 8px; font-size: 1.45rem;">Create Member Account</h2>
+      <p id="auth-modal-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 22px;">
+        Enter your name, email, and phone number to unlock full portfolio access and shopping.
+      </p>
+
+      <div id="auth-logged-in-view" style="display: none;">
+        <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Signed in as</p>
+          <p id="profile-name" style="font-weight: 700; font-size: 1.05rem; margin-top: 4px;"></p>
+          <p id="profile-email" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+          <p id="profile-phone" style="font-size: 0.9rem; color: var(--text-muted);"></p>
+        </div>
+        <button type="button" class="btn btn-danger" id="signout-btn" style="width: 100%;">Sign Out &amp; Lock View</button>
+      </div>
+
+      <form id="signup-form" novalidate>
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" required maxlength="80" placeholder="e.g. Alex Chen" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" required maxlength="120" placeholder="e.g. alex@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="reg-phone">Phone Number</label>
+          <input type="tel" id="reg-phone" required maxlength="24" placeholder="e.g. +886 912 345 678" autocomplete="tel">
+        </div>
+        <div class="form-error" id="auth-error"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Portfolio &amp; Shop</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Portfolio Project Detail Modal -->
+  <div class="modal-backdrop" id="work-modal" role="dialog" aria-modal="true" aria-labelledby="work-modal-title">
+    <div class="modal-box" style="max-width: 560px;">
+      <button type="button" class="modal-close" data-close-modal="work-modal" aria-label="Close modal">×</button>
+      <span id="work-modal-tag" style="color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;"></span>
+      <h2 id="work-modal-title" style="margin: 8px 0 14px; font-size: 1.55rem;"></h2>
+      <p id="work-modal-desc" style="color: var(--text-muted); margin-bottom: 18px;"></p>
+      <p id="work-modal-tools" style="font-size: 0.88rem; padding: 12px 14px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 20px;"></p>
+      <button type="button" class="btn btn-primary" id="work-inquire-btn">Inquire About Similar Work</button>
+    </div>
+  </div>
+
+  <!-- Discreet Owner Admin Modal -->
+  <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-box" style="max-width: 520px;">
+      <button type="button" class="modal-close" data-close-modal="admin-modal" aria-label="Close modal">×</button>
+      <h2 id="admin-modal-title" style="margin-bottom: 10px; font-size: 1.4rem;">Owner Studio Admin</h2>
+
+      <form id="admin-pin-form">
+        <p id="admin-pin-heading" style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">Enter your studio PIN to manage catalog items.</p>
+        <div class="form-group">
+          <label for="admin-pin-input">Studio PIN</label>
+          <input type="password" id="admin-pin-input" required minlength="4" maxlength="20" placeholder="Enter PIN (4+ characters)" autocomplete="off">
+        </div>
+        <div class="form-error" id="admin-pin-error"></div>
+        <button type="submit" class="btn btn-primary" id="admin-pin-submit">Verify PIN</button>
+      </form>
+
+      <div id="admin-panel-body" style="display: none;">
+        <form id="product-form">
+          <div class="form-group">
+            <label for="prod-title">Product Name</label>
+            <input type="text" id="prod-title" required maxlength="80" placeholder="e.g. Minimalist Art Print">
+          </div>
+          <div class="form-group">
+            <label for="prod-category">Category</label>
+            <select id="prod-category">
+              <option value="Art Prints">Art Prints</option>
+              <option value="Tech Accessories">Tech Accessories</option>
+              <option value="Limited Drops">Limited Drops</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prod-price">Price (USD)</label>
+            <input type="number" id="prod-price" required min="0" step="0.01" placeholder="45.00">
+          </div>
+          <div class="form-group">
+            <label for="prod-image">HTTPS Image URL (optional)</label>
+            <input type="url" id="prod-image" placeholder="https://images.unsplash.com/...">
+          </div>
+          <div class="form-error" id="prod-error"></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Add Product</button>
+        </form>
+
+        <div class="admin-list" id="admin-product-list"></div>
+
+        <div class="admin-actions-row">
+          <button type="button" class="btn btn-glass btn-sm" id="admin-reset-btn" style="flex: 1;">Reset Starter Items</button>
+          <button type="button" class="btn btn-danger btn-sm" id="admin-lock-btn" style="flex: 1;">Lock Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Your Cart</h3>
+        <button type="button" class="modal-close" id="cart-close-btn" style="position: static;" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="drawer-footer">
+        <div class="cart-total-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="checkout-btn" style="width: 100%;">Proceed to Order Inquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =================================================================
+         SAFE STORAGE WRAPPER (localStorage + In-Memory Fallback)
+         Prevents crashes in strict privacy modes or sandboxed iframes
+         ================================================================= */
+      const memoryStore = Object.create(null);
+      const storage = {
+        get(key) {
+          try {
+            const val = window.localStorage.getItem(key);
+            return val !== null ? val : (memoryStore[key] ?? null);
+          } catch {
+            return memoryStore[key] ?? null;
+          }
+        },
+        set(key, value) {
+          memoryStore[key] = value;
+          try {
+            window.localStorage.setItem(key, value);
+          } catch {
+            // Silently fall back to in-memory store
+          }
+        },
+        remove(key) {
+          delete memoryStore[key];
+          try {
+            window.localStorage.removeItem(key);
+          } catch {
+            // Ignore
+          }
+        }
+      };
+
+      const ROUTES = ['home', 'portfolio', 'shop', 'contact'];
+      const PAGE_TITLES = {
+        home: 'David Junior Ronda | Digital Creator, Portfolio & Shop',
+        portfolio: 'Portfolio | David Junior Ronda',
+        shop: 'Shop | David Junior Ronda',
+        contact: 'Contact | David Junior Ronda'
+      };
+
+      const KEYS = {
+        PRODUCTS: 'djr_products_v3',
+        CART: 'djr_cart_v3',
+        MEMBER: 'djr_member_v3',
+        THEME: 'djr_theme_v3',
+        ADMIN_PIN: 'djr_admin_pin_hash_v1'
+      };
+
+      let failedAdminAttempts = 0;
+      let adminLockedUntil = 0;
+      let currentWorkTitle = '';
+
+      /* =================================================================
+         DATA: PORTFOLIO WORKS & STARTER PRODUCTS
+         ================================================================= */
+      const PORTFOLIO_WORKS = [
+        {
+          id: 'w1',
+          category: '3D Art',
+          tag: '3D ART • 2026',
+          title: 'Hyperrealism & Cybernetics',
+          summary: 'A spatial lighting and glass-refraction study exploring modular architecture and neon reflections.',
+          tools: 'Focus: 3D Direction, Lighting Systems, Visual Composition',
+          gradient: 'linear-gradient(135deg, #07192F 0%, #0E3A53 55%, #061224 100%)',
+          accent: '#00F0FF',
+          artType: 'cube'
+        },
+        {
+          id: 'w2',
+          category: 'Digital Art',
+          tag: 'DIGITAL ART • 2026',
+          title: 'Neon Solitude',
+          summary: 'Atmospheric cityscape series inspired by late-night walks in Taiwan and high-contrast cinematic framing.',
+          tools: 'Focus: Color Grading, Environmental Storytelling, Print Edition',
+          gradient: 'linear-gradient(135deg, #160B2E 0%, #2D1852 55%, #081529 100%)',
+          accent: '#F472B6',
+          artType: 'city'
+        },
+        {
+          id: 'w3',
+          category: 'Branding',
+          tag: 'BRANDING • 2026',
+          title: 'Metamorphic UI System',
+          summary: 'A scalable dark-first component library and brand identity crafted for modern creative studios.',
+          tools: 'Focus: Design Tokens, Accessible Typography, Responsive Grids',
+          gradient: 'linear-gradient(135deg, #0A1B38 0%, #163360 55%, #071022 100%)',
+          accent: '#38BDF8',
+          artType: 'layers'
+        }
+      ];
+
+      const DEFAULT_PRODUCTS = [
+        { id: 101, title: 'Abstract Geometry No. 4 Print', category: 'Art Prints', price: 45.00, image: '', theme: '#0E3A53', art: 'print-geo' },
+        { id: 102, title: 'Cyberpunk Catalyst Print', category: 'Art Prints', price: 55.00, image: '', theme: '#2D1852', art: 'print-cyber' },
+        { id: 103, title: 'Vapor-Steel Desk Mat', category: 'Tech Accessories', price: 38.00, image: '', theme: '#0D2A42', art: 'desk-mat' },
+        { id: 104, title: 'Carbon Matte Tech Case', category: 'Limited Drops', price: 42.00, image: '', theme: '#172033', art: 'tech-case' }
+      ];
+
+      /* =================================================================
+         SAFE UTILITIES (SVG BUILDERS, VALIDATION, HASHING, TOAST)
+         ================================================================= */
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function svgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+        return el;
+      }
+
+      function buildWorkArtwork(type, accent) {
+        const svg = svgEl('svg', { viewBox: '0 0 220 140', width: '190', height: '120', 'aria-hidden': 'true' });
+        if (type === 'cube') {
+          svg.append(
+            svgEl('polygon', { points: '110,18 168,50 168,100 110,130 52,100 52,50', fill: 'rgba(0,240,255,0.08)', stroke: accent, 'stroke-width': '2' }),
+            svgEl('polyline', { points: '52,50 110,80 168,50', fill: 'none', stroke: accent, 'stroke-width': '1.6', 'stroke-opacity': '0.75' }),
+            svgEl('line', { x1: '110', y1: '80', x2: '110', y2: '130', stroke: accent, 'stroke-width': '1.6', 'stroke-opacity': '0.75' }),
+            svgEl('circle', { cx: '110', cy: '74', r: '16', fill: accent, 'fill-opacity': '0.18', stroke: accent, 'stroke-width': '1.2' })
+          );
+        } else if (type === 'city') {
+          svg.append(
+            svgEl('rect', { x: '34', y: '56', width: '28', height: '74', rx: '4', fill: 'rgba(244,114,182,0.14)', stroke: accent, 'stroke-width': '1.4' }),
+            svgEl('rect', { x: '70', y: '30', width: '36', height: '100', rx: '4', fill: 'rgba(0,240,255,0.12)', stroke: '#00F0FF', 'stroke-width': '1.4' }),
+            svgEl('rect', { x: '114', y: '44', width: '34', height: '86', rx: '4', fill: 'rgba(244,114,182,0.16)', stroke: accent, 'stroke-width': '1.4' }),
+            svgEl('rect', { x: '156', y: '66', width: '28', height: '64', rx: '4', fill: 'rgba(96,165,250,0.14)', stroke: '#60A5FA', 'stroke-width': '1.4' }),
+            svgEl('line', { x1: '20', y1: '130', x2: '200', y2: '130', stroke: accent, 'stroke-width': '2', 'stroke-opacity': '0.6' })
+          );
+        } else {
+          svg.append(
+            svgEl('rect', { x: '44', y: '28', width: '96', height: '62', rx: '10', fill: 'rgba(56,189,248,0.1)', stroke: accent, 'stroke-width': '1.6' }),
+            svgEl('rect', { x: '68', y: '46', width: '96', height: '62', rx: '10', fill: 'rgba(0,240,255,0.12)', stroke: '#00F0FF', 'stroke-width': '1.6' }),
+            svgEl('line', { x1: '84', y1: '68', x2: '146', y2: '68', stroke: '#E2E8F0', 'stroke-width': '2.2', 'stroke-linecap': 'round', 'stroke-opacity': '0.6' }),
+            svgEl('line', { x1: '84', y1: '82', x2: '126', y2: '82', stroke: '#00F0FF', 'stroke-width': '2.2', 'stroke-linecap': 'round' })
+          );
+        }
+        return svg;
+      }
+
+      function buildProductArtwork(artType) {
+        const svg = svgEl('svg', { viewBox: '0 0 180 140', width: '160', height: '124', 'aria-hidden': 'true' });
+        if (artType === 'print-geo') {
+          svg.append(
+            svgEl('rect', { x: '44', y: '14', width: '92', height: '112', rx: '6', fill: '#0A192F', stroke: '#00F0FF', 'stroke-width': '2', 'stroke-opacity': '0.65' }),
+            svgEl('circle', { cx: '90', cy: '56', r: '22', fill: 'rgba(0,240,255,0.25)' }),
+            svgEl('polygon', { points: '62,102 90,60 118,102', fill: 'rgba(56,189,248,0.35)', stroke: '#38BDF8', 'stroke-width': '1.5' })
+          );
+        } else if (artType === 'print-cyber') {
+          svg.append(
+            svgEl('rect', { x: '44', y: '14', width: '92', height: '112', rx: '6', fill: '#140B24', stroke: '#F472B6', 'stroke-width': '2', 'stroke-opacity': '0.7' }),
+            svgEl('line', { x1: '58', y1: '40', x2: '122', y2: '40', stroke: '#00F0FF', 'stroke-width': '2' }),
+            svgEl('rect', { x: '62', y: '56', width: '24', height: '54', rx: '3', fill: 'rgba(0,240,255,0.22)' }),
+            svgEl('rect', { x: '94', y: '48', width: '24', height: '62', rx: '3', fill: 'rgba(244,114,182,0.28)' })
+          );
+        } else if (artType === 'desk-mat') {
+          svg.append(
+            svgEl('rect', { x: '16', y: '34', width: '148', height: '74', rx: '10', fill: '#0B1D33', stroke: '#00F0FF', 'stroke-width': '2', 'stroke-opacity': '0.6' }),
+            svgEl('line', { x1: '28', y1: '52', x2: '152', y2: '52', stroke: '#00F0FF', 'stroke-width': '1', 'stroke-opacity': '0.35' }),
+            svgEl('line', { x1: '28', y1: '90', x2: '152', y2: '90', stroke: '#00F0FF', 'stroke-width': '1', 'stroke-opacity': '0.35' }),
+            svgEl('rect', { x: '44', y: '58', width: '92', height: '24', rx: '4', fill: 'rgba(0,240,255,0.12)', stroke: '#38BDF8', 'stroke-width': '1.2' })
+          );
+        } else {
+          svg.append(
+            svgEl('rect', { x: '34', y: '30', width: '112', height: '82', rx: '14', fill: '#111A2B', stroke: '#94A3B8', 'stroke-width': '2' }),
+            svgEl('line', { x1: '48', y1: '71', x2: '132', y2: '71', stroke: '#00F0FF', 'stroke-width': '1.6', 'stroke-opacity': '0.55' }),
+            svgEl('circle', { cx: '90', cy: '71', r: '10', fill: 'rgba(0,240,255,0.18)', stroke: '#00F0FF', 'stroke-width': '1.5' })
+          );
+        }
+        return svg;
+      }
+
+      function safeParse(key, fallback) {
+        try {
+          const raw = storage.get(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function isSafeHttpsUrl(str) {
+        if (!str) return false;
+        try {
+          return new URL(str).protocol === 'https:';
+        } catch {
+          return false;
+        }
+      }
+
+      // SHA-256 hashing with graceful pure-JS fallback when Web Crypto is unavailable
+      async function sha256Hex(message) {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          try {
+            const data = new TextEncoder().encode(message);
+            const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer))
+              .map(b => b.toString(16).padStart(2, '0'))
+              .join('');
+          } catch {
+            // Fall through to deterministic fallback hash
+          }
+        }
+        let h1 = 0xdeadbeef ^ message.length;
+        let h2 = 0x41c6ce57 ^ message.length;
+        for (let i = 0; i < message.length; i++) {
+          const ch = message.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+      }
+
+      /* =================================================================
+         APPLICATION STATE
+         ================================================================= */
+      let activeWorkCategory = 'All';
+      let activeShopCategory = 'All';
+      let products = safeParse(KEYS.PRODUCTS, null);
+      if (!Array.isArray(products) || !products.length) {
+        products = [...DEFAULT_PRODUCTS];
+        storage.set(KEYS.PRODUCTS, JSON.stringify(products));
+      }
+      let cart = safeParse(KEYS.CART, []);
+      if (!Array.isArray(cart)) cart = [];
+      let member = safeParse(KEYS.MEMBER, null);
+
+      function saveProducts() { storage.set(KEYS.PRODUCTS, JSON.stringify(products)); }
+      function saveCart() { storage.set(KEYS.CART, JSON.stringify(cart)); }
+
+      /* =================================================================
+         HASH ROUTER (MULTI-PAGE NAVIGATION + BACK/FORWARD SUPPORT)
+         ================================================================= */
+      const navLinks = document.getElementById('nav-links');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+      function getRouteFromHash() {
+        const raw = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+        return ROUTES.includes(raw) ? raw : 'home';
+      }
+
+      function navigateTo(route, updateHash = true) {
+        const target = ROUTES.includes(route) ? route : 'home';
+
+        document.querySelectorAll('.page-view').forEach(section => {
+          section.classList.toggle('active-page', section.dataset.page === target);
+        });
+
+        document.querySelectorAll('.nav-links a[data-route], .footer-links a[data-route]').forEach(link => {
+          const isActive = link.dataset.route === target;
+          link.classList.toggle('active', isActive);
+          if (isActive) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        document.title = PAGE_TITLES[target] || PAGE_TITLES.home;
+        navLinks.classList.remove('mobile-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+
+        if (updateHash && window.location.hash !== '#' + target) {
+          try {
+            window.location.hash = '#' + target;
+          } catch {
+            // Fallback in restricted sandboxes
+          }
+        }
+
+        window.scrollTo(0, 0);
+      }
+
+      document.addEventListener('click', (e) => {
+        const routeEl = e.target.closest('[data-route]');
+        if (routeEl) {
+          e.preventDefault();
+          navigateTo(routeEl.dataset.route, true);
+          return;
+        }
+        if (!e.target.closest('nav') && navLinks.classList.contains('mobile-open')) {
+          navLinks.classList.remove('mobile-open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        navigateTo(getRouteFromHash(), false);
+      });
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('mobile-open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      /* =================================================================
+         THEME TOGGLE
+         ================================================================= */
+      const themeToggle = document.getElementById('theme-toggle');
+      const savedTheme = storage.get(KEYS.THEME) || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        storage.set(KEYS.THEME, next);
+        themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+        showToast(next === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+      });
+
+      /* =================================================================
+         MODALS, DRAWER & ESCAPE KEY
+         ================================================================= */
+      function openModal(id) { document.getElementById(id).classList.add('open'); }
+      function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      const cartDrawer = document.getElementById('cart-drawer');
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          cartDrawer.classList.remove('open');
+          navLinks.classList.remove('mobile-open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      /* =================================================================
+         MEMBER GATE & ACCOUNT MODAL
+         ================================================================= */
+      const accountBtn = document.getElementById('account-btn');
+      const signupForm = document.getElementById('signup-form');
+      const loggedInView = document.getElementById('auth-logged-in-view');
+
+      function updateMemberUI() {
+        const isSignedIn = Boolean(member && member.name && member.email && member.phone);
+
+        document.querySelectorAll('.gated-wrapper').forEach(wrapper => {
+          wrapper.classList.toggle('locked', !isSignedIn);
+        });
+
+        if (isSignedIn) {
+          accountBtn.textContent = 'Hi, ' + member.name.split(' ')[0];
+          signupForm.style.display = 'none';
+          loggedInView.style.display = 'block';
+          document.getElementById('auth-modal-title').textContent = 'Member Profile';
+          document.getElementById('auth-modal-desc').textContent = 'Full Portfolio & Curated Shop access unlocked.';
+          document.getElementById('profile-name').textContent = member.name;
+          document.getElementById('profile-email').textContent = member.email;
+          document.getElementById('profile-phone').textContent = member.phone;
+
+          const cName = document.getElementById('contact-name');
+          const cEmail = document.getElementById('contact-email');
+          const cPhone = document.getElementById('contact-phone');
+          if (!cName.value) cName.value = member.name;
+          if (!cEmail.value) cEmail.value = member.email;
+          if (!cPhone.value) cPhone.value = member.phone;
+        } else {
+          accountBtn.textContent = 'Sign Up';
+          signupForm.style.display = 'block';
+          loggedInView.style.display = 'none';
+          document.getElementById('auth-modal-title').textContent = 'Create Member Account';
+          document.getElementById('auth-modal-desc').textContent = 'Enter your name, email, and phone number to unlock full portfolio access and shopping.';
+        }
+      }
+
+      accountBtn.addEventListener('click', () => openModal('auth-modal'));
+      document.getElementById('open-signup-portfolio').addEventListener('click', () => openModal('auth-modal'));
+      document.getElementById('open-signup-shop').addEventListener('click', () => openModal('auth-modal'));
+
+      signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const err = document.getElementById('auth-error');
+        err.textContent = '';
+
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const phoneRegex = /^[+]?[\d\s\-()]{7,20}$/;
+
+        if (name.length < 2) {
+          err.textContent = 'Please enter your full name (at least 2 characters).';
+          return;
+        }
+        if (!emailRegex.test(email)) {
+          err.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        if (!phoneRegex.test(phone)) {
+          err.textContent = 'Please enter a valid phone number (7–20 digits).';
+          return;
+        }
+
+        member = { name, email, phone, createdAt: new Date().toISOString() };
+        storage.set(KEYS.MEMBER, JSON.stringify(member));
+        updateMemberUI();
+        signupForm.reset();
+        closeModal('auth-modal');
+        showToast('Welcome, ' + name.split(' ')[0] + '! Full access unlocked.');
+      });
+
+      document.getElementById('signout-btn').addEventListener('click', () => {
+        member = null;
+        storage.remove(KEYS.MEMBER);
+        updateMemberUI();
+        closeModal('auth-modal');
+        showToast('Signed out. Portfolio & Shop locked.');
+      });
+
+      /* =================================================================
+         PORTFOLIO RENDERING & FILTERING
+         ================================================================= */
+      function renderWorks() {
+        const grid = document.getElementById('works-grid');
+        grid.replaceChildren();
+
+        const filtered = activeWorkCategory === 'All'
+          ? PORTFOLIO_WORKS
+          : PORTFOLIO_WORKS.filter(w => w.category === activeWorkCategory);
+
+        filtered.forEach(work => {
+          const card = document.createElement('article');
+          card.className = 'work-card';
+          card.tabIndex = 0;
+
+          const thumb = document.createElement('div');
+          thumb.className = 'work-thumb';
+          thumb.style.background = work.gradient;
+
+          const tag = document.createElement('span');
+          tag.className = 'work-tag';
+          tag.textContent = work.tag;
+          thumb.appendChild(tag);
+          thumb.appendChild(buildWorkArtwork(work.artType, work.accent));
+
+          const footer = document.createElement('div');
+          footer.className = 'work-footer';
+
+          const h3 = document.createElement('h3');
+          h3.textContent = work.title;
+
+          const arrow = document.createElement('span');
+          arrow.className = 'work-arrow';
+          arrow.textContent = '→';
+
+          footer.append(h3, arrow);
+          card.append(thumb, footer);
+
+          const openDetail = () => {
+            currentWorkTitle = work.title;
+            document.getElementById('work-modal-tag').textContent = work.tag;
+            document.getElementById('work-modal-title').textContent = work.title;
+            document.getElementById('work-modal-desc').textContent = work.summary;
+            document.getElementById('work-modal-tools').textContent = work.tools;
+            openModal('work-modal');
+          };
+
+          card.addEventListener('click', openDetail);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openDetail();
+            }
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('works-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-tab');
+        if (!btn) return;
+        document.querySelectorAll('#works-filters .filter-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        activeWorkCategory = btn.dataset.workCategory;
+        renderWorks();
+      });
+
+      document.getElementById('work-inquire-btn').addEventListener('click', () => {
+        closeModal('work-modal');
+        if (currentWorkTitle) {
+          document.getElementById('contact-message').value =
+            `Hello David, I would like to inquire about a project similar to "${currentWorkTitle}".`;
+        }
+        navigateTo('contact', true);
+      });
+
+      /* =================================================================
+         SHOP RENDERING & FILTERING
+         ================================================================= */
+      function renderProducts() {
+        const grid = document.getElementById('shop-grid');
+        grid.replaceChildren();
+
+        const filtered = activeShopCategory === 'All'
+          ? products
+          : products.filter(p => p.category === activeShopCategory);
+
+        if (!filtered.length) {
+          const empty = document.createElement('p');
+          empty.style.gridColumn = '1 / -1';
+          empty.style.color = 'var(--text-muted)';
+          empty.style.padding = '32px 0';
+          empty.textContent = 'No products in this category yet.';
+          grid.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(product => {
+          const card = document.createElement('article');
+          card.className = 'product-card';
+
+          const media = document.createElement('div');
+          media.className = 'product-media';
+
+          const pill = document.createElement('span');
+          pill.className = 'product-category-pill';
+          pill.textContent = product.category || 'Edition';
+          media.appendChild(pill);
+
+          if (isSafeHttpsUrl(product.image)) {
+            const img = document.createElement('img');
+            img.src = product.image;
+            img.alt = product.title;
+            img.loading = 'lazy';
+            img.addEventListener('error', () => {
+              img.remove();
+              media.style.background = 'linear-gradient(145deg, ' + (product.theme || '#0E243F') + ', #060D1A)';
+              media.appendChild(buildProductArtwork(product.art || 'print-geo'));
+            });
+            media.appendChild(img);
+          } else {
+            media.style.background = 'linear-gradient(145deg, ' + (product.theme || '#0E243F') + ', #060D1A)';
+            media.appendChild(buildProductArtwork(product.art || 'print-geo'));
+          }
+
+          const body = document.createElement('div');
+          body.className = 'product-body';
+
+          const title = document.createElement('h3');
+          title.className = 'product-title';
+          title.textContent = product.title;
+
+          const bottom = document.createElement('div');
+          bottom.className = 'product-bottom';
+
+          const price = document.createElement('span');
+          price.className = 'product-price';
+          price.textContent = '$' + Number(product.price).toFixed(2);
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn btn-primary btn-sm';
+          addBtn.textContent = 'Add to Cart';
+          addBtn.addEventListener('click', () => addToCart(product.id));
+
+          bottom.append(price, addBtn);
+          body.append(title, bottom);
+          card.append(media, body);
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('shop-filters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-tab');
+        if (!btn) return;
+        document.querySelectorAll('#shop-filters .filter-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        activeShopCategory = btn.dataset.category;
+        renderProducts();
+      });
+
+      /* =================================================================
+         SHOPPING CART SLIDE-OUT DRAWER
+         ================================================================= */
+      document.getElementById('cart-open-btn').addEventListener('click', () => {
+        if (!member) {
+          openModal('auth-modal');
+          showToast('Create a quick account to view your cart.');
+          return;
+        }
+        cartDrawer.classList.add('open');
+      });
+      document.getElementById('cart-close-btn').addEventListener('click', () => cartDrawer.classList.remove('open'));
+      cartDrawer.addEventListener('click', (e) => {
+        if (e.target === cartDrawer) cartDrawer.classList.remove('open');
+      });
+
+      function addToCart(productId) {
+        const prod = products.find(p => p.id === productId);
+        if (!prod) return;
+        const existing = cart.find(c => c.id === productId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id: prod.id, title: prod.title, price: prod.price, qty: 1 });
+        }
+        saveCart();
+        renderCart();
+        const badge = document.getElementById('cart-count');
+        badge.classList.remove('bump');
+        void badge.offsetWidth;
+        badge.classList.add('bump');
+        setTimeout(() => badge.classList.remove('bump'), 250);
+        showToast('Added "' + prod.title + '" to cart.');
+      }
+
+      function updateCartQty(productId, delta) {
+        const item = cart.find(c => c.id === productId);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter(c => c.id !== productId);
+        }
+        saveCart();
+        renderCart();
+      }
+
+      function removeFromCart(productId) {
+        cart = cart.filter(c => c.id !== productId);
+        saveCart();
+        renderCart();
+        showToast('Item removed from cart.');
+      }
+
+      function renderCart() {
+        const container = document.getElementById('cart-items');
+        container.replaceChildren();
+
+        const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        document.getElementById('cart-count').textContent = String(totalQty);
+        document.getElementById('cart-subtotal').textContent = '$' + subtotal.toFixed(2);
+
+        if (!cart.length) {
+          const empty = document.createElement('p');
+          empty.style.color = 'var(--text-muted)';
+          empty.style.textAlign = 'center';
+          empty.style.marginTop = '40px';
+          empty.textContent = 'Your cart is currently empty.';
+          container.appendChild(empty);
+          return;
+        }
+
+        cart.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'cart-row';
+
+          const info = document.createElement('div');
+          const title = document.createElement('div');
+          title.style.fontWeight = '600';
+          title.style.fontSize = '0.9rem';
+          title.textContent = item.title;
+
+          const price = document.createElement('div');
+          price.style.fontSize = '0.84rem';
+          price.style.color = 'var(--accent)';
+          price.textContent = '$' + (item.price * item.qty).toFixed(2);
+          info.append(title, price);
+
+          const actions = document.createElement('div');
+          actions.className = 'cart-row-actions';
+
+          const controls = document.createElement('div');
+          controls.className = 'cart-qty';
+
+          const minus = document.createElement('button');
+          minus.type = 'button';
+          minus.className = 'qty-btn';
+          minus.setAttribute('aria-label', 'Decrease quantity');
+          minus.textContent = '−';
+          minus.addEventListener('click', () => updateCartQty(item.id, -1));
+
+          const qtyText = document.createElement('span');
+          qtyText.textContent = String(item.qty);
+
+          const plus = document.createElement('button');
+          plus.type = 'button';
+          plus.className = 'qty-btn';
+          plus.setAttribute('aria-label', 'Increase quantity');
+          plus.textContent = '+';
+          plus.addEventListener('click', () => updateCartQty(item.id, 1));
+
+          controls.append(minus, qtyText, plus);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'cart-remove-link';
+          removeBtn.textContent = 'Remove';
+          removeBtn.addEventListener('click', () => removeFromCart(item.id));
+
+          actions.append(controls, removeBtn);
+          row.append(info, actions);
+          container.appendChild(row);
+        });
+      }
+
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        if (!cart.length) {
+          showToast('Add an item to your cart first.');
+          return;
+        }
+        const summary = cart.map(i => `${i.qty}x ${i.title} ($${(i.price * i.qty).toFixed(2)})`).join('\n');
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
+        document.getElementById('contact-message').value =
+          `Hello David, I would like to order:\n${summary}\n\nEstimated Total: $${total}`;
+        cartDrawer.classList.remove('open');
+        navigateTo('contact', true);
+        showToast('Order summary pre-filled in Contact form!');
+      });
+
+      /* =================================================================
+         CONTACT FORM VALIDATION & SUBMISSION
+         ================================================================= */
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        const err = document.getElementById('contact-error');
+        const success = document.getElementById('contact-success');
+        err.textContent = '';
+        success.classList.remove('visible');
+
+        if (e.target.querySelector('[name="_gotcha"]').value) {
+          e.preventDefault();
+          return;
+        }
+
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (!name || name.length < 2) {
+          e.preventDefault();
+          err.textContent = 'Please enter your full name.';
+          return;
+        }
+        if (!emailRegex.test(email)) {
+          e.preventDefault();
+          err.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        if (!message || message.length < 5) {
+          e.preventDefault();
+          err.textContent = 'Please include a short message.';
+          return;
+        }
+
+        if (e.target.action.includes('YOUR_FORMSPREE_ID')) {
+          e.preventDefault();
+          success.textContent = 'Thank you, ' + name + '! Your inquiry was validated and prepared (demo mode — add your Formspree ID to enable live email delivery).';
+          success.classList.add('visible');
+          showToast('Inquiry prepared successfully!');
+          e.target.reset();
+        }
+      });
+
+      /* =================================================================
+         DISCREET OWNER ADMIN PANEL (FIRST-TIME PIN + RATE LIMIT LOCKOUT)
+         ================================================================= */
+      const adminPinForm = document.getElementById('admin-pin-form');
+      const adminPanelBody = document.getElementById('admin-panel-body');
+
+      function refreshAdminPrompt() {
+        const hasPin = Boolean(storage.get(KEYS.ADMIN_PIN));
+        document.getElementById('admin-pin-heading').textContent = hasPin
+          ? 'Enter your studio PIN to manage catalog items.'
+          : 'First time on this device? Create your local Studio PIN (4+ characters).';
+        document.getElementById('admin-pin-submit').textContent = hasPin ? 'Unlock Admin' : 'Save PIN & Unlock';
+        document.getElementById('admin-pin-error').textContent = '';
+        document.getElementById('admin-pin-input').value = '';
+      }
+
+      document.getElementById('admin-open-btn').addEventListener('click', () => {
+        if (adminPanelBody.style.display !== 'block') {
+          refreshAdminPrompt();
+        }
+        openModal('admin-modal');
+      });
+
+      adminPinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('admin-pin-error');
+        err.textContent = '';
+
+        if (Date.now() < adminLockedUntil) {
+          err.textContent = 'Too many attempts. Wait 30 seconds before trying again.';
+          return;
+        }
+
+        const pin = document.getElementById('admin-pin-input').value;
+        if (pin.length < 4) {
+          err.textContent = 'PIN must be at least 4 characters.';
+          return;
+        }
+
+        const hashed = await sha256Hex(pin);
+        const savedHash = storage.get(KEYS.ADMIN_PIN);
+
+        if (!savedHash) {
+          storage.set(KEYS.ADMIN_PIN, hashed);
+          adminPinForm.style.display = 'none';
+          adminPanelBody.style.display = 'block';
+          renderAdminList();
+          showToast('Local Studio PIN saved & Admin unlocked.');
+          return;
+        }
+
+        if (hashed === savedHash) {
+          failedAdminAttempts = 0;
+          adminPinForm.style.display = 'none';
+          adminPanelBody.style.display = 'block';
+          renderAdminList();
+          showToast('Studio Admin unlocked.');
+        } else {
+          failedAdminAttempts += 1;
+          if (failedAdminAttempts >= 3) {
+            adminLockedUntil = Date.now() + 30000;
+            err.textContent = 'Incorrect PIN. Locked for 30 seconds.';
+          } else {
+            err.textContent = 'Incorrect PIN.';
+          }
+        }
+      });
+
+      document.getElementById('admin-lock-btn').addEventListener('click', () => {
+        adminPanelBody.style.display = 'none';
+        adminPinForm.style.display = 'block';
+        refreshAdminPrompt();
+        closeModal('admin-modal');
+        showToast('Studio Admin locked.');
+      });
+
+      document.getElementById('admin-reset-btn').addEventListener('click', () => {
+        products = [...DEFAULT_PRODUCTS];
+        saveProducts();
+        renderProducts();
+        renderAdminList();
+        showToast('Starter catalog restored.');
+      });
+
+      function renderAdminList() {
+        const list = document.getElementById('admin-product-list');
+        list.replaceChildren();
+
+        products.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'admin-item';
+
+          const info = document.createElement('span');
+          info.textContent = `${p.title} — $${Number(p.price).toFixed(2)}`;
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn btn-danger btn-sm';
+          del.textContent = 'Delete';
+          del.addEventListener('click', () => {
+            products = products.filter(item => item.id !== p.id);
+            saveProducts();
+            renderProducts();
+            renderAdminList();
+            showToast('Product removed.');
+          });
+
+          row.append(info, del);
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById('product-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const err = document.getElementById('prod-error');
+        err.textContent = '';
+
+        const title = document.getElementById('prod-title').value.trim();
+        const category = document.getElementById('prod-category').value;
+        const price = Number(document.getElementById('prod-price').value);
+        const image = document.getElementById('prod-image').value.trim();
+
+        if (!title || Number.isNaN(price) || price < 0) {
+          err.textContent = 'Please provide a valid product name and non-negative price.';
+          return;
+        }
+        if (image && !isSafeHttpsUrl(image)) {
+          err.textContent = 'Image URL must start with https://';
+          return;
+        }
+
+        const artMap = {
+          'Art Prints': 'print-geo',
+          'Tech Accessories': 'desk-mat',
+          'Limited Drops': 'tech-case'
+        };
+
+        products.push({
+          id: Date.now(),
+          title,
+          category,
+          price: Number(price.toFixed(2)),
+          image,
+          theme: '#0E2C47',
+          art: artMap[category] || 'print-geo'
+        });
+
+        saveProducts();
+        renderProducts();
+        renderAdminList();
+        e.target.reset();
+        showToast('Product added to catalog!');
+      });
+
+      /* =================================================================
+         INITIAL BOOT
+         ================================================================= */
+      updateMemberUI();
+      renderWorks();
+      renderProducts();
+      renderCart();
+      navigateTo(getRouteFromHash(), false);
+    })();
+  </script>
+</body>
+</html>
+```
